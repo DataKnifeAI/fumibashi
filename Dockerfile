@@ -7,11 +7,15 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
+        dbus \
+        dbus-x11 \
         fonts-dejavu \
+        gnome-keyring \
         libegl1 \
         libfido2-1 \
         libgcc-s1 \
         libglib2.0-0 \
+        libglx-mesa0 \
         libopengl0 \
         libpulse-mainloop-glib0 \
         libsecret-1-0 \
@@ -28,7 +32,10 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --uid 10000 --create-home --home-dir /home/bridge --shell /usr/sbin/nologin bridge
 
+COPY entrypoint.sh /usr/local/bin/fumibashi-entrypoint
+RUN chmod 0755 /usr/local/bin/fumibashi-entrypoint
+
 USER 10000:10000
 WORKDIR /home/bridge
 EXPOSE 1143 1025
-ENTRYPOINT ["/usr/bin/protonmail-bridge", "--noninteractive"]
+ENTRYPOINT ["/usr/local/bin/fumibashi-entrypoint"]

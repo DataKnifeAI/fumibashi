@@ -14,7 +14,7 @@ GitLab mirror: `dk-raas/dkai/tools/fumibashi` (Harbor `library/fumibashi` after 
 
 ## Status
 
-GitHub mirrors to GitLab; GitLab publishes to Harbor. Dockerfile pins Proton Mail Bridge 3.27.2-1 from proton.me with sha256. No kubectl deploy include yet — no live Deployment, and catalog deploy is prd-apps. GitOps overlay is the apply path. Login to Bridge is still a cluster secret, not this repo.
+GitHub mirrors to GitLab; GitLab publishes to Harbor. Dockerfile pins Proton Mail Bridge 3.27.2-1 from proton.me with sha256. No kubectl deploy include yet — no live Deployment, and catalog deploy is prd-apps. GitOps overlay is the apply path. Login to Bridge is still a cluster secret, not this repo. The image starts a session bus and Secret Service, then the core `bridge` binary (not the GUI launcher).
 
 Skip-graphic: no README hero yet.
 
