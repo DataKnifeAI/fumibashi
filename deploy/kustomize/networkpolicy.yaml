@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: fumibashi-ingress
+  labels:
+    app.kubernetes.io/name: fumibashi
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: fumibashi
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: hermes
+      ports:
+        - protocol: TCP
+          port: 1143
+        - protocol: TCP
+          port: 1025
+  egress:
+    # Bridge must reach Proton. Tighten to documented endpoints in a later pin.
+    - {}
