@@ -1,16 +1,34 @@
 # Fumibashi: official Proton Mail Bridge only.
-# Pin the vendor artifact and checksum before this image is publishable.
-# Do not COPY Hub forks or unofficial bridge binaries.
+# Vendor .deb + sha256 are literals so a build-arg cannot swap the artifact.
+# Do not COPY Hub forks.
 FROM debian:bookworm-slim
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
+    && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        fonts-dejavu \
+        libegl1 \
+        libfido2-1 \
+        libgcc-s1 \
+        libglib2.0-0 \
+        libopengl0 \
+        libpulse-mainloop-glib0 \
+        libsecret-1-0 \
+        libstdc++6 \
+        libxcb-cursor0 \
+    && curl -fsSL -o /tmp/bridge.deb \
+        https://proton.me/download/bridge/protonmail-bridge_3.27.2-1_amd64.deb \
+    && echo "cf08332dcc4a332c3592476855e2007e6daadbcdac11fab6af83470a3255a8dc  /tmp/bridge.deb" \
+        | sha256sum -c - \
+    && { dpkg -i /tmp/bridge.deb || apt-get install -y --no-install-recommends -f; } \
+    && apt-get purge -y curl \
+    && apt-get autoremove -y \
+    && rm -f /tmp/bridge.deb \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --uid 10000 --create-home --home-dir /home/bridge --shell /usr/sbin/nologin bridge
 
-# TODO: install Proton Mail Bridge from the official Linux package + checksum.
-# This skeleton fails closed so an unpinned image cannot ship.
-RUN echo "fumibashi: pin official Proton Mail Bridge before build" >&2 && exit 1
-
-USER 65532:65532
-# Bridge default local ports (IMAP / SMTP). ClusterIP only in deploy/.
+USER 10000:10000
+WORKDIR /home/bridge
 EXPOSE 1143 1025
+ENTRYPOINT ["/usr/bin/protonmail-bridge", "--noninteractive"]
