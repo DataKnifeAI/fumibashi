@@ -9,9 +9,12 @@ Proton Mail  →  official Bridge (this image)  →  ClusterIP IMAP/SMTP
                                               →  only the agent namespace
 ```
 
+GitHub: <https://github.com/DataKnifeAI/fumibashi>
+GitLab mirror: `dk-raas/dkai/tools/fumibashi` (Harbor `library/fumibashi` after publish).
+
 ## Status
 
-Skeleton. No Harbor image yet. Dockerfile must pin Proton’s official Linux Bridge (checksum), not a random Hub fork. GitOps consume is a later overlay; this tree ships examples only.
+Skeleton. Dockerfile must pin Proton’s official Linux Bridge (checksum), not a random Hub fork. GitHub mirrors to GitLab; GitLab publishes to Harbor. No kubectl deploy include yet — no live Deployment, and catalog deploy is prd-apps. GitOps overlay is the apply path.
 
 Skip-graphic: no README hero yet.
 

@@ -1,0 +1,13 @@
+# GitHub already ran YAML lint. Harbor publish only.
+# Source: GitHub DataKnifeAI/fumibashi → gitlab.com/dk-raas/dkai/tools/fumibashi
+# Group CI vars (dk-raas/dkai): HARBOR_*
+# Catalog deploy.yml is prd-apps one-Deployment; do not include until that
+# object exists. GitOps overlay is the apply path.
+
+include:
+  - project: dk-raas/dkai/devops/sunobe
+    file:
+      - /gitlab/publish.yml
+
+variables:
+  IMAGE_NAME: fumibashi
