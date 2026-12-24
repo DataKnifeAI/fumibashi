@@ -6,6 +6,8 @@ metadata:
     app.kubernetes.io/name: fumibashi
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app.kubernetes.io/name: fumibashi
@@ -17,6 +19,8 @@ spec:
       serviceAccountName: default
       securityContext:
         runAsNonRoot: true
+        runAsUser: 10000
+        runAsGroup: 10000
         seccompProfile:
           type: RuntimeDefault
       containers:

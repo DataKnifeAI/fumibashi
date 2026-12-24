@@ -9,7 +9,8 @@ if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
   eval "$(dbus-launch --sh-syntax)"
 fi
 keyring_env="$(mktemp "$XDG_RUNTIME_DIR/keyring.XXXXXX")"
-gnome-keyring-daemon --start --components=secrets >"$keyring_env"
+# Empty unlock creates the default "login" collection. Not a Proton password.
+printf '' | gnome-keyring-daemon --start --components=secrets --unlock >"$keyring_env"
 # shellcheck disable=SC1090
 . "$keyring_env"
 rm -f "$keyring_env"
