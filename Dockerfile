@@ -21,6 +21,8 @@ RUN apt-get update \
         libsecret-1-0 \
         libstdc++6 \
         libxcb-cursor0 \
+        python3 \
+        python3-secretstorage \
     && curl -fsSL -o /tmp/bridge.deb \
         https://proton.me/download/bridge/protonmail-bridge_3.27.2-1_amd64.deb \
     && echo "cf08332dcc4a332c3592476855e2007e6daadbcdac11fab6af83470a3255a8dc  /tmp/bridge.deb" \
@@ -34,7 +36,8 @@ RUN apt-get update \
     && test -x /usr/lib/protonmail/bridge/bridge
 
 COPY entrypoint.sh /usr/local/bin/fumibashi-entrypoint
-RUN chmod 0755 /usr/local/bin/fumibashi-entrypoint
+COPY ensure_secret_collection.py /usr/local/bin/fumibashi-ensure-secret-collection
+RUN chmod 0755 /usr/local/bin/fumibashi-entrypoint /usr/local/bin/fumibashi-ensure-secret-collection
 
 USER 10000:10000
 WORKDIR /home/bridge
