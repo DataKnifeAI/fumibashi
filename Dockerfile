@@ -30,7 +30,8 @@ RUN apt-get update \
     && apt-get autoremove -y \
     && rm -f /tmp/bridge.deb \
     && rm -rf /var/lib/apt/lists/* \
-    && useradd --uid 10000 --create-home --home-dir /home/bridge --shell /usr/sbin/nologin bridge
+    && useradd --uid 10000 --create-home --home-dir /home/bridge --shell /usr/sbin/nologin bridge \
+    && test -x /usr/lib/protonmail/bridge/bridge
 
 COPY entrypoint.sh /usr/local/bin/fumibashi-entrypoint
 RUN chmod 0755 /usr/local/bin/fumibashi-entrypoint
