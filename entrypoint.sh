@@ -15,5 +15,6 @@ gnome-keyring-daemon --start --components=secrets >"$keyring_env"
 . "$keyring_env"
 rm -f "$keyring_env"
 printf '' | gnome-keyring-daemon --unlock
+python3 /usr/local/bin/fumibashi-ensure-secret-collection
 # Core binary, not the GUI launcher (bridge-gui needs libGLX and a display).
 exec /usr/lib/protonmail/bridge/bridge --noninteractive "$@"
