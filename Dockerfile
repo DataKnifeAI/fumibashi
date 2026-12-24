@@ -17,13 +17,11 @@ RUN apt-get update \
         libsecret-1-0 \
         libstdc++6 \
         libxcb-cursor0 \
-        pass \
     && curl -fsSL -o /tmp/bridge.deb \
         https://proton.me/download/bridge/protonmail-bridge_3.27.2-1_amd64.deb \
     && echo "cf08332dcc4a332c3592476855e2007e6daadbcdac11fab6af83470a3255a8dc  /tmp/bridge.deb" \
         | sha256sum -c - \
-    && dpkg -i /tmp/bridge.deb \
-    && apt-get install -y --no-install-recommends -f \
+    && { dpkg -i /tmp/bridge.deb || apt-get install -y --no-install-recommends -f; } \
     && apt-get purge -y curl \
     && apt-get autoremove -y \
     && rm -f /tmp/bridge.deb \
